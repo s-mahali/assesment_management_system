@@ -1,0 +1,53 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Assessment Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .section { margin-bottom: 25px; }
+        .section-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #2c5282; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .value-good { color: green; font-weight: bold; }
+        .value-warning { color: orange; font-weight: bold; }
+        .value-bad { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Health Assessment Report</h1>
+        <p>Session ID: <%= sessionId %></p>
+        <p>Assessment ID: <%= assessmentId %></p>
+        <p>Generated on: <%= generatedDate %></p>
+    </div>
+
+    <% processedData.forEach(section => { %>
+        <div class="section">
+            <div class="section-title"><%= section.sectionName %></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% section.fields.forEach(field => { %>
+                        <tr>
+                            <td><%= field.label %> (<%= field.unit %>)</td>
+                            <td><%= field.value %></td>
+                            <td class="value-<%= field.statusColor %>"><%= field.statusLabel %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% }); %>
+</body>
+</html>
